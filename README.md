@@ -29,3 +29,8 @@ Puis ouvrir `http://localhost:8000` sur l'appareil ou dans un navigateur de dév
 ## Version 1.1 — Import de contacts
 - Sélection volontaire de contacts Android via la Contact Picker API sur navigateurs compatibles.
 - Les contacts ne sont pas lus en arrière-plan ; le formulaire manuel reste une solution de repli.
+
+## Version 1.2 — Gestion des groupes et listes
+- Le champ du numéro est désormais visible uniquement pour les contacts individuels.
+- Les groupes WhatsApp et listes de diffusion sont enregistrés par leur nom, sans numéro.
+- Au partage, WhatsApp s'ouvre avec le texte prérempli ; l'utilisateur sélectionne lui-même le groupe ou la liste et confirme l'envoi.

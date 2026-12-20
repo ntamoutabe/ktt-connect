@@ -77,9 +77,12 @@
         <input id="contactName" required maxlength="70" placeholder="Ex. : Famille">
         <label for="contactType">Type</label>
         <select id="contactType"><option>Contact individuel</option><option>Groupe WhatsApp</option><option>Liste de diffusion</option></select>
-        <label for="contactPhone">Numéro WhatsApp (facultatif)</label>
-        <input id="contactPhone" inputmode="tel" placeholder="Ex. : 229XXXXXXXX">
-        <p class="hint">Pour un contact individuel, indique l'indicatif pays sans le signe + ni espaces. Exemple : 229XXXXXXXX.</p>
+        <div id="phoneFields">
+          <label for="contactPhone">Numéro WhatsApp (facultatif)</label>
+          <input id="contactPhone" inputmode="tel" placeholder="Ex. : 229XXXXXXXX">
+          <p class="hint">Réservé aux contacts individuels. Pour un groupe ou une liste de diffusion, aucun numéro n'est nécessaire.</p>
+        </div>
+        <p id="destinationTypeHelp" class="hint">Le numéro est facultatif pour un contact individuel.</p>
         <button class="btn primary full" type="submit">Ajouter au répertoire</button>
       </form>
       <div id="contactList" class="stack"></div>

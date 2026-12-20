@@ -52,7 +52,9 @@ $("shareBtn").addEventListener("click",()=>{
     url=`https://wa.me/?text=${text}`;
   }
   window.open(url,"_blank","noopener");
-  showStatus("WhatsApp va s'ouvrir. Vérifie le destinataire et appuie toi-même sur Envoyer.");
+  showStatus(contact && contact.type !== "Contact individuel"
+    ? "WhatsApp va s'ouvrir avec le message prêt. Sélectionne le groupe ou la liste souhaitée, puis confirme toi-même l'envoi."
+    : "WhatsApp va s'ouvrir. Vérifie le destinataire et appuie toi-même sur Envoyer.");
 });
 $("pickContactsBtn").addEventListener("click", async () => {
   const status = $("contactPickerStatus");
@@ -82,11 +84,25 @@ $("pickContactsBtn").addEventListener("click", async () => {
   }
 });
 
+
+function updateDestinationTypeFields(){
+  const individual = $("contactType").value === "Contact individuel";
+  $("phoneFields").hidden = !individual;
+  $("contactPhone").disabled = !individual;
+  $("destinationTypeHelp").textContent = individual
+    ? "Le numéro est facultatif. Avec un numéro, KTT Connect pourra ouvrir directement cette conversation WhatsApp."
+    : "Aucun numéro n'est nécessaire. Tu choisiras le groupe ou la liste directement dans WhatsApp au moment du partage.";
+}
+$("contactType").addEventListener("change", updateDestinationTypeFields);
+updateDestinationTypeFields();
+
 $("contactForm").addEventListener("submit",e=>{
   e.preventDefault();
   const name=$("contactName").value.trim();if(!name)return;
-  data.contacts.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),name,type:$("contactType").value,phone:$("contactPhone").value.replace(/[^\d]/g,"")});
-  $("contactForm").reset();refresh();
+  const type=$("contactType").value;
+  const phone=type==="Contact individuel"?$("contactPhone").value.replace(/[^\d]/g,""):"";
+  data.contacts.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),name,type,phone});
+  $("contactForm").reset();updateDestinationTypeFields();refresh();
 });
 $("contactList").addEventListener("click",e=>{
   const id=e.target.dataset.deleteContact;if(!id)return;
