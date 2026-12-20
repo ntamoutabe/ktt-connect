@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#172321">
+  <meta name="description" content="KTT Connect — Mon assistant personnel de communication.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <title>KTT Connect</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">KTT</div>
+    <div class="brand-copy">
+      <strong>KTT Connect</strong>
+      <span>Mon assistant personnel de communication</span>
+    </div>
+    <button id="installBtn" class="icon-btn" aria-label="Installer l'application" hidden>＋</button>
+  </header>
+
+  <main>
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">MON ESPACE PERSONNEL</p>
+        <h1>Communiquer avec<br><em>justesse et simplicité.</em></h1>
+        <p class="muted">Prépare, organise et partage tes messages.</p>
+      </div>
+      <div class="welcome-symbol">K</div>
+    </section>
+
+    <nav class="tabs" aria-label="Navigation principale">
+      <button class="tab active" data-tab="compose">Rédiger</button>
+      <button class="tab" data-tab="directory">Répertoire</button>
+      <button class="tab" data-tab="history">Historique</button>
+    </nav>
+
+    <section id="compose" class="panel active">
+      <div class="section-heading">
+        <div><p class="eyebrow">NOUVEAU MESSAGE</p><h2>Préparer un message</h2></div>
+      </div>
+      <label for="category">Catégorie</label>
+      <select id="category">
+        <option>Famille</option><option>Prière</option><option>Pensée KTT</option><option>Professionnel</option><option>Autre</option>
+      </select>
+      <label for="recipient">Destinataire enregistré (facultatif)</label>
+      <select id="recipient"><option value="">Choisir une destination…</option></select>
+      <label for="messageTitle">Titre / objet (facultatif)</label>
+      <input id="messageTitle" maxlength="100" placeholder="Ex. : Pensée du jour — 20 décembre">
+      <label for="message">Ton message</label>
+      <textarea id="message" rows="8" placeholder="Écris ton message ici…"></textarea>
+      <div class="counter"><span id="charCount">0 caractère</span><span>Le message ne sera jamais envoyé sans ton action.</span></div>
+      <div class="button-row">
+        <button id="saveBtn" class="btn secondary">Enregistrer</button>
+        <button id="shareBtn" class="btn primary">Ouvrir WhatsApp ↗</button>
+      </div>
+      <button id="clearBtn" class="text-btn">Effacer le formulaire</button>
+      <p id="composeStatus" class="status" role="status"></p>
+    </section>
+
+    <section id="directory" class="panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">MES DESTINATIONS</p><h2>Répertoire</h2></div>
+      </div>
+      <div class="info-note">Enregistre ici les noms de tes contacts, groupes et listes. Pour les groupes et listes, KTT Connect ouvrira WhatsApp avec le texte prêt à partager ; tu choisiras ensuite la conversation.</div>
+      <form id="contactForm" class="form-card">
+        <h3>Ajouter une destination</h3>
+        <label for="contactName">Nom</label>
+        <input id="contactName" required maxlength="70" placeholder="Ex. : Famille">
+        <label for="contactType">Type</label>
+        <select id="contactType"><option>Contact individuel</option><option>Groupe WhatsApp</option><option>Liste de diffusion</option></select>
+        <label for="contactPhone">Numéro WhatsApp (facultatif)</label>
+        <input id="contactPhone" inputmode="tel" placeholder="Ex. : 229XXXXXXXX">
+        <p class="hint">Pour un contact individuel, indique l'indicatif pays sans le signe + ni espaces. Exemple : 229XXXXXXXX.</p>
+        <button class="btn primary full" type="submit">Ajouter au répertoire</button>
+      </form>
+      <div id="contactList" class="stack"></div>
+    </section>
+
+    <section id="history" class="panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">MES MESSAGES</p><h2>Historique</h2></div>
+      </div>
+      <div class="button-row compact">
+        <button id="exportBtn" class="btn secondary">Exporter ma sauvegarde</button>
+        <button id="importBtn" class="btn secondary">Importer</button>
+        <input id="importFile" type="file" accept="application/json" hidden>
+      </div>
+      <p class="hint">L'historique contient les messages enregistrés ici, pas les messages envoyés ou reçus dans WhatsApp.</p>
+      <div id="historyList" class="stack"></div>
+    </section>
+
+    <section class="privacy">
+      <span class="privacy-dot"></span>
+      <p><strong>Vie privée :</strong> tes données sont stockées localement dans ce navigateur. Pense à exporter régulièrement une sauvegarde, notamment avant de changer de téléphone ou de navigateur.</p>
+    </section>
+  </main>
+
+  <footer> KTT CONNECT <span>•</span> PENSE. ÉVOLUE. COMMUNIQUE.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
