@@ -24,3 +24,8 @@ Publier tous les fichiers de ce dossier sur un hébergement statique HTTPS (par 
 Un serveur local est nécessaire pour tester le service worker. Depuis ce dossier :
 `python -m http.server 8000`
 Puis ouvrir `http://localhost:8000` sur l'appareil ou dans un navigateur de développement.
+
+
+## Version 1.1 — Import de contacts
+- Sélection volontaire de contacts Android via la Contact Picker API sur navigateurs compatibles.
+- Les contacts ne sont pas lus en arrière-plan ; le formulaire manuel reste une solution de repli.

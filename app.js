@@ -54,6 +54,34 @@ $("shareBtn").addEventListener("click",()=>{
   window.open(url,"_blank","noopener");
   showStatus("WhatsApp va s'ouvrir. Vérifie le destinataire et appuie toi-même sur Envoyer.");
 });
+$("pickContactsBtn").addEventListener("click", async () => {
+  const status = $("contactPickerStatus");
+  if (!navigator.contacts || typeof navigator.contacts.select !== "function") {
+    status.textContent = "La sélection native n'est pas disponible ici. Ouvre KTT Connect dans Chrome sur Android ou ajoute le contact manuellement.";
+    return;
+  }
+  try {
+    const available = typeof navigator.contacts.getProperties === "function" ? await navigator.contacts.getProperties() : ["name", "tel"];
+    const requested = ["name", "tel"].filter(p => available.includes(p));
+    if (requested.length !== 2) { status.textContent = "Ce navigateur ne fournit pas le nom et le numéro de téléphone."; return; }
+    status.textContent = "Sélectionne les contacts à partager avec KTT Connect…";
+    const selected = await navigator.contacts.select(requested, {multiple:true});
+    let added=0, skipped=0;
+    for (const item of selected) {
+      const name = Array.isArray(item.name) ? item.name[0] : item.name;
+      const tel = Array.isArray(item.tel) ? item.tel[0] : "";
+      const phone = String(tel || "").replace(/\D/g, "");
+      if (!name || !phone || data.contacts.some(c => c.phone && c.phone.replace(/\D/g, "") === phone)) { skipped++; continue; }
+      data.contacts.push({id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now())+Math.random(), name:String(name).trim(), type:"Contact individuel", phone});
+      added++;
+    }
+    refresh();
+    status.textContent = added ? `${added} contact(s) ajouté(s). ${skipped ? skipped+" ignoré(s) (doublon ou numéro absent)." : ""}` : "Aucun nouveau contact ajouté. Vérifie les numéros des contacts choisis.";
+  } catch (err) {
+    status.textContent = err && err.name === "AbortError" ? "Sélection annulée." : "Import impossible. Réessaie depuis Chrome sur Android.";
+  }
+});
+
 $("contactForm").addEventListener("submit",e=>{
   e.preventDefault();
   const name=$("contactName").value.trim();if(!name)return;
